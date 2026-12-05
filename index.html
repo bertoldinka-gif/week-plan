@@ -732,6 +732,26 @@
         const MONTHS_GEN = ['Января', 'Февраля', 'Марта', 'Апреля', 'Мая', 'Июня', 'Июля', 'Августа', 'Сентября', 'Октября', 'Ноября', 'Декабря'];
         const DAYS_SHORT = ['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс'];
 
+                const SYNC_FUNC_URL = 'https://functions.yandexcloud.net/d4eag0pcg7b1h0gugl83';
+       const SYNC_FILE_URL = 'https://' + 'storage.yandexcloud.net/work-schedule-2026-2027/schedule.json';
+        const FAMILY_PIN = '1984';
+
+        async function pullCloudData() {
+            try {
+                const res = await fetch(SYNC_FILE_URL + '?t=' + Date.now());
+                if (!res.ok) return;
+                const cloud = await res.json();
+                if (cloud && cloud.updatedAt > (appData.updatedAt || 0)) {
+                    appData = {
+                        ...cloud,
+                        exceptions: cloud.exceptions || {}
+                    };
+                    localStorage.setItem('family_planner_v1', JSON.stringify(appData));
+                    renderWeek();
+                }
+            } catch (e) {}
+        }
+
         function init() {
             const local = localStorage.getItem('family_planner_v1');
             if (local) {
@@ -749,6 +769,10 @@
 
             // Настройка свайпов
             setupSwipe();
+
+            // Синхронизация с облаком Яндекса
+            pullCloudData();
+            setInterval(pullCloudData, 10000);
         }
 
         function getMonday(offsetWeeks = 0) {
@@ -1183,10 +1207,19 @@
             saveData();
         }
 
-        function saveData() {
+                function saveData(notifyText = '') {
             appData.updatedAt = Date.now();
             localStorage.setItem('family_planner_v1', JSON.stringify(appData));
             renderWeek();
+            fetch(SYNC_FUNC_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    pin: FAMILY_PIN,
+                    data: appData,
+                    notify: notifyText
+                })
+            }).catch(() => {});
         }
 
         // --- Свайпы для перелистывания недель ---
