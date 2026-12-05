@@ -6,22 +6,23 @@
     <meta name="robots" content="noindex, nofollow">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
-    <meta name="theme-color" content="#00a896">
+    <meta name="theme-color" content="#165b33">
     <title>Семейный ежедневник</title>
     <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/png" href="icon.png">
     <link rel="apple-touch-icon" href="icon.png">
     <style>
         :root {
-            --teal: #00a896;
-            --teal-dark: #008b7c;
-            --teal-light: #e0f5f3;
-            --red: #e63946;
-            --bg: #eef2f5;
+            --pine: #165b33;
+            --pine-dark: #0f4525;
+            --snow-bg: #f4f7f5;
             --card-bg: #ffffff;
             --text-main: #2b2d42;
-            --text-muted: #8d99ae;
-            --border: #e2e8f0;
+            --text-muted: #7a8b7f;
+            --border: #e2e8e4;
+            --gold: #d4af37;
+            --red: #bb2528;
+            --snow-light: rgba(255,255,255,0.8);
         }
 
         * {
@@ -33,13 +34,37 @@
         }
 
         body {
-            background-color: var(--bg);
+            background-color: var(--snow-bg);
             color: var(--text-main);
             padding-bottom: 30px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Снежинки на фоне (чистый CSS) */
+        .snowflakes {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: #ffffff;
+            font-size: 20px;
+            opacity: 0.6;
+            animation: fall linear infinite;
+            text-shadow: 0 0 5px rgba(255,255,255,0.8);
+        }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); }
+            100% { transform: translateY(110vh) rotate(360deg); }
         }
 
         .header {
-            background-color: var(--teal);
+            background-color: var(--pine);
             color: white;
             padding: 12px 16px;
             display: flex;
@@ -48,9 +73,11 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
             flex-wrap: wrap;
             gap: 8px;
+            position: relative;
+            z-index: 10;
         }
 
         .week-nav {
@@ -82,6 +109,14 @@
             font-weight: 600;
             text-align: center;
             min-width: 135px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .week-title::before {
+            content: "🎄";
+            font-size: 18px;
+            line-height: 1;
         }
 
         .header-actions {
@@ -116,19 +151,21 @@
             display: flex;
             flex-direction: column;
             gap: 10px;
+            position: relative;
+            z-index: 5;
         }
 
         .day-card {
             background: var(--card-bg);
             border-radius: 14px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            box-shadow: 0 2px 8px rgba(22, 91, 51, 0.08);
             overflow: hidden;
             transition: transform 0.1s;
         }
 
         .day-card.today {
-            background: var(--teal-light);
-            border: 1.5px solid var(--teal);
+            background: #fffdf5;
+            border: 1.5px solid var(--gold);
         }
 
         .day-main {
@@ -148,7 +185,7 @@
         }
 
         .day-card.today .date-box {
-            border-right-color: rgba(0, 168, 150, 0.25);
+            border-right-color: rgba(212, 175, 55, 0.4);
         }
 
         .dow {
@@ -174,7 +211,7 @@
         .day-card.today .dow,
         .day-card.today .day-num,
         .day-card.today .month-name {
-            color: var(--teal-dark);
+            color: var(--pine-dark);
         }
 
         .day-card.weekend:not(.today) .dow,
@@ -212,7 +249,7 @@
         .progress-track {
             flex-grow: 1;
             height: 6px;
-            background: #e2e8f0;
+            background: #e2e8e4;
             border-radius: 4px;
             overflow: hidden;
         }
@@ -227,9 +264,9 @@
             width: 38px;
             height: 38px;
             border-radius: 50%;
-            border: 1px solid #cbd5e1;
-            background: #f8fafc;
-            color: #475569;
+            border: 1px solid #d4dcd7;
+            background: #f8faf9;
+            color: var(--pine);
             font-size: 22px;
             display: flex;
             align-items: center;
@@ -240,9 +277,9 @@
         }
 
         .add-btn:active {
-            background: var(--teal);
+            background: var(--pine);
             color: white;
-            border-color: var(--teal);
+            border-color: var(--pine);
         }
 
         .tasks-list {
@@ -267,7 +304,7 @@
             display: flex;
             align-items: center;
             padding: 9px 6px;
-            border-bottom: 1px solid #f1f5f9;
+            border-bottom: 1px solid #f0f3f1;
             gap: 10px;
         }
 
@@ -278,7 +315,7 @@
         .task-check {
             width: 22px;
             height: 22px;
-            accent-color: var(--teal);
+            accent-color: var(--pine);
             cursor: pointer;
             flex-shrink: 0;
         }
@@ -305,11 +342,11 @@
             gap: 8px;
             margin-top: 3px;
             font-size: 12px;
-            color: var(--teal-dark);
+            color: var(--pine-dark);
         }
 
         .badge-repeat {
-            background: var(--teal-light);
+            background: #e8f5ed;
             padding: 1px 6px;
             border-radius: 4px;
             font-weight: 500;
@@ -335,7 +372,7 @@
         }
 
         .edit-task-btn:hover {
-            color: var(--teal);
+            color: var(--pine);
         }
 
         .del-task-btn:hover {
@@ -393,7 +430,7 @@
         }
 
         .form-input:focus {
-            border-color: var(--teal);
+            border-color: var(--pine);
         }
 
         .checkbox-row {
@@ -408,7 +445,7 @@
         .checkbox-row input {
             width: 18px;
             height: 18px;
-            accent-color: var(--teal);
+            accent-color: var(--pine);
         }
 
         .modal-buttons {
@@ -434,7 +471,17 @@
         }
 
         .btn-primary {
-            background: var(--teal);
+            background: var(--pine);
+            color: white;
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: #1a1a1a;
+        }
+
+        .btn-danger {
+            background: var(--red);
             color: white;
         }
 
@@ -459,11 +506,42 @@
         }
 
         .code-area:focus {
-            border-color: var(--teal);
+            border-color: var(--pine);
+        }
+
+        .action-choice-modal .modal {
+            max-width: 340px;
+        }
+        .action-choice-modal .choice-desc {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 16px;
+            line-height: 1.4;
+        }
+        .action-choice-modal .modal-buttons {
+            flex-direction: column;
+            gap: 8px;
+        }
+        .action-choice-modal .modal-buttons .btn {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 15px;
         }
     </style>
 </head>
 <body>
+
+    <!-- Снежинки на фоне -->
+    <div class="snowflakes" aria-hidden="true">
+        <div class="snowflake" style="left: 10%; animation-duration: 12s; animation-delay: 0s; font-size: 16px;">❄</div>
+        <div class="snowflake" style="left: 25%; animation-duration: 15s; animation-delay: -3s; font-size: 22px;">❄</div>
+        <div class="snowflake" style="left: 40%; animation-duration: 10s; animation-delay: -6s; font-size: 14px;">❄</div>
+        <div class="snowflake" style="left: 55%; animation-duration: 18s; animation-delay: -1s; font-size: 20px;">❄</div>
+        <div class="snowflake" style="left: 70%; animation-duration: 13s; animation-delay: -8s; font-size: 18px;">❄</div>
+        <div class="snowflake" style="left: 85%; animation-duration: 16s; animation-delay: -4s; font-size: 24px;">❄</div>
+        <div class="snowflake" style="left: 5%; animation-duration: 20s; animation-delay: -10s; font-size: 12px;">❄</div>
+        <div class="snowflake" style="left: 95%; animation-duration: 11s; animation-delay: -2s; font-size: 15px;">❄</div>
+    </div>
 
     <header class="header">
         <div class="week-nav">
@@ -499,6 +577,21 @@
             <div class="modal-buttons">
                 <button class="btn btn-cancel" onclick="closeModal('addModal')">Отмена</button>
                 <button class="btn btn-primary" id="taskSubmitBtn" onclick="submitTaskForm()">Добавить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно выбора действия для повторяющихся дел -->
+    <div class="modal-overlay action-choice-modal" id="actionChoiceModal">
+        <div class="modal">
+            <h3 id="choiceModalTitle">Действие</h3>
+            <p class="choice-desc" id="choiceModalDesc"></p>
+            <div class="modal-buttons">
+                <button class="btn btn-gold" id="choiceBtnOne" onclick="handleChoice(false)"></button>
+                <button class="btn btn-primary" id="choiceBtnAll" onclick="handleChoice(true)"></button>
+            </div>
+            <div style="text-align: center; margin-top: 8px;">
+                <button class="btn btn-cancel" style="width:100%;" onclick="closeModal('actionChoiceModal')">Отмена</button>
             </div>
         </div>
     </div>
@@ -541,8 +634,12 @@
         let appData = {
             updatedAt: 0,
             tasks: [],
-            completed: {}
+            completed: {},
+            exceptions: {} // { "taskId_dateISO": 'deleted' | { title, time } }
         };
+
+        // Текущий контекст для модального окна выбора действия
+        let pendingAction = null; // { type: 'delete'|'edit', taskId, dateISO, newData }
 
         const MONTHS_GEN = ['Января', 'Февраля', 'Марта', 'Апреля', 'Мая', 'Июня', 'Июля', 'Августа', 'Сентября', 'Октября', 'Ноября', 'Декабря'];
         const DAYS_SHORT = ['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс'];
@@ -550,11 +647,20 @@
         function init() {
             const local = localStorage.getItem('family_planner_v1');
             if (local) {
-                try { appData = JSON.parse(local); } catch (e) {}
+                try {
+                    const parsed = JSON.parse(local);
+                    appData = {
+                        ...parsed,
+                        exceptions: parsed.exceptions || {}
+                    };
+                } catch (e) {}
             }
             const todayStr = formatDateISO(new Date());
             expandedDates.add(todayStr);
             renderWeek();
+
+            // Настройка свайпов
+            setupSwipe();
         }
 
         function getMonday(offsetWeeks = 0) {
@@ -582,6 +688,29 @@
             renderWeek();
         }
 
+        // Функция для получения задач на конкретную дату с учётом исключений
+        function getTasksForDate(dateISO, dayIndex) {
+            return appData.tasks.filter(t => {
+                // Проверяем, есть ли исключение для этой задачи на эту дату
+                const excKey = `${t.id}_${dateISO}`;
+                const exc = appData.exceptions[excKey];
+                if (exc === 'deleted') return false;
+
+                if (t.repeat) {
+                    return t.dow === dayIndex && dateISO >= t.dateStr;
+                }
+                return t.dateStr === dateISO;
+            }).map(t => {
+                const excKey = `${t.id}_${dateISO}`;
+                const exc = appData.exceptions[excKey];
+                if (exc && typeof exc === 'object') {
+                    // Применяем переопределённые название и время для этой даты
+                    return { ...t, title: exc.title, time: exc.time, isException: true };
+                }
+                return t;
+            });
+        }
+
         function renderWeek() {
             const container = document.getElementById('daysContainer');
             if (!container) return;
@@ -607,12 +736,7 @@
                 const isToday = (dateISO === todayISO);
                 const isWeekend = (i === 5 || i === 6);
 
-                const dayTasks = appData.tasks.filter(t => {
-                    if (t.repeat) {
-                        return t.dow === i && dateISO >= t.dateStr;
-                    }
-                    return t.dateStr === dateISO;
-                });
+                const dayTasks = getTasksForDate(dateISO, i);
 
                 dayTasks.sort((a, b) => {
                     if (a.time && b.time) return a.time.localeCompare(b.time);
@@ -634,14 +758,14 @@
                     percent = Math.round((doneCount / total) * 100);
                     if (doneCount === total) {
                         statusText = 'Дела решены';
-                        barColor = '#00a896';
+                        barColor = '#165b33';
                     } else if (isToday) {
                         const left = total - doneCount;
                         statusText = `${left} ${pluralizeTasks(left)}`;
-                        barColor = '#e63946';
+                        barColor = '#bb2528';
                     } else {
                         statusText = `${total} ${pluralizeAll(total)}`;
-                        barColor = doneCount > 0 ? '#f4a261' : '#e63946';
+                        barColor = doneCount > 0 ? '#d4af37' : '#bb2528';
                     }
                 }
 
@@ -654,6 +778,7 @@
                 } else {
                     tasksHtml = dayTasks.map(t => {
                         const isDone = !!appData.completed[`${t.id}_${dateISO}`];
+                        const isException = t.isException;
                         return `
                             <div class="task-item ${isDone ? 'done' : ''}">
                                 <input type="checkbox" class="task-check" ${isDone ? 'checked' : ''} onchange="toggleTask('${t.id}', '${dateISO}')">
@@ -662,13 +787,13 @@
                                     ${(t.time || t.repeat) ? `
                                         <div class="task-meta">
                                             ${t.time ? `<span>🕒 ${t.time}</span>` : ''}
-                                            ${t.repeat ? '<span class="badge-repeat">↻ каждую неделю</span>' : ''}
+                                            ${t.repeat ? `<span class="badge-repeat">↻ ${isException ? 'изменено на эту дату' : 'каждую неделю'}</span>` : ''}
                                         </div>
                                     ` : ''}
                                 </div>
                                 <div class="task-actions">
-                                    <button class="edit-task-btn" onclick="openEditModal(event, '${t.id}')" title="Редактировать дело">✎</button>
-                                    <button class="del-task-btn" onclick="deleteTask('${t.id}')" title="Удалить дело">✕</button>
+                                    <button class="edit-task-btn" onclick="openEditModal(event, '${t.id}', '${dateISO}')" title="Редактировать дело">✎</button>
+                                    <button class="del-task-btn" onclick="deleteTask('${t.id}', '${dateISO}')" title="Удалить дело">✕</button>
                                 </div>
                             </div>
                         `;
@@ -749,17 +874,29 @@
             setTimeout(() => document.getElementById('taskTitleInput').focus(), 100);
         }
 
-        function openEditModal(event, taskId) {
+        function openEditModal(event, taskId, dateISO) {
             if (event) event.stopPropagation();
             const task = appData.tasks.find(t => t.id === taskId);
             if (!task) return;
 
             editingTaskId = taskId;
-            selectedDateStr = task.dateStr;
+            // selectedDateStr будет использоваться при сохранении
+            selectedDateStr = dateISO || task.dateStr;
+
+            const excKey = `${taskId}_${selectedDateStr}`;
+            const exc = appData.exceptions[excKey];
 
             document.getElementById('modalDateTitle').textContent = 'Редактировать дело';
-            document.getElementById('taskTitleInput').value = task.title || '';
-            document.getElementById('taskTimeInput').value = task.time || '';
+            
+            // Если есть исключение, показываем его данные, иначе - данные задачи
+            if (exc && typeof exc === 'object') {
+                document.getElementById('taskTitleInput').value = exc.title || '';
+                document.getElementById('taskTimeInput').value = exc.time || '';
+            } else {
+                document.getElementById('taskTitleInput').value = task.title || '';
+                document.getElementById('taskTimeInput').value = task.time || '';
+            }
+            
             document.getElementById('taskRepeatInput').checked = !!task.repeat;
             document.getElementById('taskSubmitBtn').textContent = 'Сохранить';
             document.getElementById('addModal').classList.add('open');
@@ -770,6 +907,9 @@
             document.getElementById(id).classList.remove('open');
             if (id === 'addModal') {
                 editingTaskId = null;
+            }
+            if (id === 'actionChoiceModal') {
+                pendingAction = null;
             }
         }
 
@@ -825,10 +965,34 @@
             const jsDay = dObj.getDay();
             const dow = jsDay === 0 ? 6 : jsDay - 1;
 
+            // Если дело повторяющееся, спрашиваем, как сохранять
+            if (task.repeat) {
+                pendingAction = {
+                    type: 'edit',
+                    taskId: editingTaskId,
+                    dateISO: selectedDateStr,
+                    newData: { title, time, repeat }
+                };
+                showActionChoiceModal(
+                    'Редактирование повторяющегося дела',
+                    'Вы хотите изменить это дело только на выбранную дату или для всех недель?',
+                    'Только на эту дату',
+                    'Изменить для всех недель'
+                );
+                return;
+            }
+
+            // Обычное дело (без повтора) — просто сохраняем
             task.title = title;
             task.time = time;
             task.repeat = repeat;
             task.dow = dow;
+
+            // Удаляем возможные исключения для этой задачи на эту дату (они больше не нужны)
+            const excKey = `${task.id}_${selectedDateStr}`;
+            if (appData.exceptions[excKey]) {
+                delete appData.exceptions[excKey];
+            }
 
             closeModal('addModal');
             saveData();
@@ -844,9 +1008,90 @@
             saveData();
         }
 
-        function deleteTask(taskId) {
-            if (!confirm('Удалить это дело? (Если оно повторяющееся, оно удалится со всех недель)')) return;
+        function deleteTask(taskId, dateISO) {
+            const task = appData.tasks.find(t => t.id === taskId);
+            if (!task) return;
+
+            // Если дело повторяющееся — спрашиваем
+            if (task.repeat) {
+                pendingAction = { type: 'delete', taskId, dateISO };
+                showActionChoiceModal(
+                    'Удаление повторяющегося дела',
+                    'Удалить это дело только на выбранную дату или со всех недель?',
+                    'Только на эту дату',
+                    'Удалить со всех недель'
+                );
+                return;
+            }
+
+            // Обычное дело — просто удаляем
+            if (!confirm('Удалить это дело?')) return;
             appData.tasks = appData.tasks.filter(t => t.id !== taskId);
+            // Удаляем связанные исключения и отметки выполнения
+            Object.keys(appData.exceptions).forEach(k => {
+                if (k.startsWith(taskId + '_')) delete appData.exceptions[k];
+            });
+            saveData();
+        }
+
+        function showActionChoiceModal(title, desc, btnOneText, btnAllText) {
+            document.getElementById('choiceModalTitle').textContent = title;
+            document.getElementById('choiceModalDesc').textContent = desc;
+            document.getElementById('choiceBtnOne').textContent = btnOneText;
+            document.getElementById('choiceBtnAll').textContent = btnAllText;
+            document.getElementById('actionChoiceModal').classList.add('open');
+        }
+
+        function handleChoice(isAll) {
+            if (!pendingAction) {
+                closeModal('actionChoiceModal');
+                return;
+            }
+
+            const { type, taskId, dateISO, newData } = pendingAction;
+
+            if (type === 'delete') {
+                if (isAll) {
+                    // Удалить со всех недель
+                    appData.tasks = appData.tasks.filter(t => t.id !== taskId);
+                    Object.keys(appData.exceptions).forEach(k => {
+                        if (k.startsWith(taskId + '_')) delete appData.exceptions[k];
+                    });
+                } else {
+                    // Удалить только на эту дату
+                    const key = `${taskId}_${dateISO}`;
+                    appData.exceptions[key] = 'deleted';
+                }
+            } else if (type === 'edit') {
+                if (isAll) {
+                    // Изменить для всех недель
+                    const task = appData.tasks.find(t => t.id === taskId);
+                    if (task) {
+                        task.title = newData.title;
+                        task.time = newData.time;
+                        task.repeat = newData.repeat;
+                        const [y, m, d] = task.dateStr.split('-').map(Number);
+                        const dObj = new Date(y, m - 1, d);
+                        const jsDay = dObj.getDay();
+                        task.dow = jsDay === 0 ? 6 : jsDay - 1;
+                    }
+                    // Удаляем исключение для этой даты, если оно было
+                    const key = `${taskId}_${dateISO}`;
+                    if (appData.exceptions[key]) {
+                        delete appData.exceptions[key];
+                    }
+                } else {
+                    // Изменить только на эту дату
+                    const key = `${taskId}_${dateISO}`;
+                    appData.exceptions[key] = {
+                        title: newData.title,
+                        time: newData.time
+                    };
+                }
+            }
+
+            closeModal('actionChoiceModal');
+            closeModal('addModal');
             saveData();
         }
 
@@ -854,6 +1099,40 @@
             appData.updatedAt = Date.now();
             localStorage.setItem('family_planner_v1', JSON.stringify(appData));
             renderWeek();
+        }
+
+        // --- Свайпы для перелистывания недель ---
+        function setupSwipe() {
+            const container = document.getElementById('daysContainer');
+            let touchStartX = 0;
+            let touchStartY = 0;
+            let touchEndX = 0;
+            let touchEndY = 0;
+
+            container.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+                touchStartY = e.changedTouches[0].screenY;
+            }, { passive: true });
+
+            container.addEventListener('touchend', (e) => {
+                touchEndX = e.changedTouches[0].screenX;
+                touchEndY = e.changedTouches[0].screenY;
+                handleSwipe(touchStartX, touchStartY, touchEndX, touchEndY);
+            }, { passive: true });
+
+            function handleSwipe(startX, startY, endX, endY) {
+                const diffX = endX - startX;
+                const diffY = endY - startY;
+
+                // Проверяем, что свайп преимущественно горизонтальный
+                if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 60) {
+                    if (diffX < 0) {
+                        changeWeek(1); // свайп влево — следующая неделя
+                    } else {
+                        changeWeek(-1); // свайп вправо — предыдущая неделя
+                    }
+                }
+            }
         }
 
         // --- Экспорт / импорт: компактный формат + LZW + Base64URL ---
@@ -947,7 +1226,7 @@
             return bytes;
         }
 
-                // Компактный формат: [version, updatedAt, tasks, completed, isSingleWeek]
+        // Компактный формат: [version, updatedAt, tasks, completed, isSingleWeek, exceptions]
         function buildCompactPayload() {
             const monday = getMonday(weekOffset);
             const weekDates = [];
@@ -988,14 +1267,27 @@
                 }
             }
 
-            return [1, appData.updatedAt || Date.now(), compactTasks, compactCompleted, 1];
+            // Собираем исключения только для задач этой недели
+            const compactExceptions = [];
+            for (const key of Object.keys(appData.exceptions)) {
+                const sep = key.lastIndexOf('_');
+                if (sep < 0) continue;
+                const taskId = key.slice(0, sep);
+                const dateISO = key.slice(sep + 1);
+                // Проверяем, что задача есть в weekTasks и дата входит в неделю
+                if (weekDateSet.has(dateISO) && weekTasks.some(t => t.id === taskId)) {
+                    compactExceptions.push([taskId, dateISO, appData.exceptions[key]]);
+                }
+            }
+
+            return [1, appData.updatedAt || Date.now(), compactTasks, compactCompleted, 1, compactExceptions];
         }
 
         function expandCompactPayload(payload) {
             if (!Array.isArray(payload) || payload[0] !== 1) {
                 throw new Error('Unknown payload version');
             }
-            const [, updatedAt, compactTasks, compactCompleted, isSingleWeek] = payload;
+            const [, updatedAt, compactTasks, compactCompleted, isSingleWeek, compactExceptions] = payload;
             const tasks = compactTasks.map(row => {
                 const [id, title, time, repeatNum, dow, dateStr] = row;
                 return {
@@ -1012,10 +1304,16 @@
                 if (!Array.isArray(pair) || pair.length < 2) continue;
                 completed[`${pair[0]}_${pair[1]}`] = true;
             }
+            const exceptions = {};
+            for (const item of (compactExceptions || [])) {
+                if (!Array.isArray(item) || item.length < 3) continue;
+                exceptions[`${item[0]}_${item[1]}`] = item[2];
+            }
             return {
                 updatedAt: updatedAt || Date.now(),
                 tasks,
                 completed,
+                exceptions,
                 isSingleWeek: !!isSingleWeek
             };
         }
@@ -1050,6 +1348,7 @@
                         updatedAt: data.updatedAt || Date.now(),
                         tasks: data.tasks,
                         completed: data.completed || {},
+                        exceptions: data.exceptions || {},
                         isSingleWeek: false
                     };
                 }
@@ -1112,12 +1411,14 @@
                         }
                     });
                     Object.assign(appData.completed, data.completed || {});
+                    Object.assign(appData.exceptions, data.exceptions || {});
                 } else {
                     if (!confirm('Импортировать дела? Текущие дела будут заменены.')) return;
                     appData = {
                         updatedAt: data.updatedAt || Date.now(),
                         tasks: data.tasks,
-                        completed: data.completed || {}
+                        completed: data.completed || {},
+                        exceptions: data.exceptions || {}
                     };
                 }
 
